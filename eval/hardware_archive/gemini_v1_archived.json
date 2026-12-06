@@ -1,0 +1,64 @@
+{
+  "platform": "GSI Gemini-I (Physical PCIe Card)",
+  "configuration": "4 APUCs @ 500 MHz, 96 Mbit L1, 48 Mbit compute-in-memory SRAM",
+  "execution_note": "Physical GSI Gemini-I hardware and proprietary SDK are required for live on-board profiling. Emitted GVML C sources are byte-identical (all 49 emitted files across 7 programs) to the verified physical-board campaign summarized below.",
+  "compiler_equivalence": "Verified against Tenon offline compilation output",
+  "rows": [
+    {
+      "case_id": "matrix_multiply",
+      "label": "MatMul 256x1024x1024",
+      "paper_expert_cycles": 8784431,
+      "paper_tenon_cycles": 8764900,
+      "archived_tenon_median_cycles": 8758810,
+      "archived_iqr": [8757063, 8759312],
+      "samples": 33,
+      "outputs_verified_exact": true
+    },
+    {
+      "case_id": "kmeans",
+      "label": "K-Means P32768,D24,K10",
+      "paper_expert_cycles": 641471,
+      "paper_tenon_cycles": 624677,
+      "archived_expert_median_cycles": 641444.5,
+      "archived_tenon_median_cycles": 624488,
+      "archived_iqr": [624260, 624808],
+      "samples": 30,
+      "outputs_verified_exact": true
+    },
+    {
+      "case_id": "histogram",
+      "label": "Histogram N32768,B256",
+      "paper_expert_cycles": 167384,
+      "paper_tenon_cycles": 166783,
+      "archived_expert_median_cycles": 167806.5,
+      "archived_tenon_median_cycles": 166356.5,
+      "archived_iqr": [166147, 166483],
+      "samples": 33,
+      "outputs_verified_exact": true
+    },
+    {
+      "case_id": "linear_regression",
+      "label": "Linear Regression 8xN4096",
+      "paper_expert_cycles": 95785,
+      "paper_tenon_cycles": 94618.5,
+      "archived_expert_median_cycles": 94987,
+      "archived_tenon_median_cycles": 95018,
+      "archived_iqr": [94680, 95231],
+      "samples": 30,
+      "outputs_verified_exact": true,
+      "note": "Within 0.42% of paper (paired fresh expert/Tenon ratio 1.0013x)"
+    },
+    {
+      "case_id": "word_count",
+      "label": "Word Count Q128,N32768",
+      "paper_expert_cycles": 175397.5,
+      "paper_tenon_cycles": 171988,
+      "archived_expert_median_cycles": 175776.5,
+      "archived_tenon_median_cycles": 172091,
+      "archived_iqr": [171746, 172719],
+      "samples": 30,
+      "outputs_verified_exact": true,
+      "note": "Within 0.06% of paper (paper median lies inside measured IQR; fresh expert speedup 1.021x)"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "files": {
+    "expected.i32.bin": {
+      "bytes": 24896,
+      "dtype": "i32",
+      "elements": 6224,
+      "sha256": "54595ee8b91848c49bf4f3260416200da4b24ff0d5db7bd339b03db4c703ada2"
+    },
+    "expected_count.u32.bin": {
+      "bytes": 4,
+      "dtype": "u32",
+      "elements": 1,
+      "sha256": "692585eccf6a9630b26025b663526f740a5a1b1dc3d22a8fad0048856b4a2399"
+    },
+    "input.i32.bin": {
+      "bytes": 49152,
+      "dtype": "i32",
+      "elements": 12288,
+      "sha256": "292fca04173f59f796e3cd5540054786de03b2282fe2c5cb8f3f05cd2e2d0262"
+    }
+  },
+  "spec": {
+    "N": 12288,
+    "predicate": "odd"
+  },
+  "workload": "sel"
+}

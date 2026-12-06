@@ -1,0 +1,24 @@
+{
+  "files": {
+    "expected_gradient.i64.bin": {
+      "bytes": 64,
+      "dtype": "i64",
+      "elements": 8,
+      "sha256": "f23e95c355f3d35b2835a8438ecd22605f3a169cfb5535ebc954d0dcaddb6006"
+    },
+    "samples.i32.bin": {
+      "bytes": 4320,
+      "dtype": "i32",
+      "elements": 1080,
+      "sha256": "510c3dbb066827aba88b3dd4df21fa91a677fef75480288d7fb2e25517eae352"
+    }
+  },
+  "spec": {
+    "features": 8,
+    "iters": 1,
+    "overflow_shift": 8,
+    "samples": 120,
+    "shift": 5
+  },
+  "workload": "linear_reg"
+}

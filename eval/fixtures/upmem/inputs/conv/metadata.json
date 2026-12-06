@@ -1,0 +1,29 @@
+{
+  "files": {
+    "expected.i32.bin": {
+      "bytes": 24576,
+      "dtype": "i32",
+      "elements": 6144,
+      "sha256": "4b3e4bf5c5383084a4e2d325b52e5dad4fdfeb439d3350a760462b8341264aea"
+    },
+    "filters.i32.bin": {
+      "bytes": 2048,
+      "dtype": "i32",
+      "elements": 512,
+      "sha256": "ee48c413756a16870573cfadbb260191a8e95a641dd221306acafd72d0f1de82"
+    },
+    "patches.i32.bin": {
+      "bytes": 12288,
+      "dtype": "i32",
+      "elements": 3072,
+      "sha256": "7ddd1b020bd73a0b898be03277c933920840f1506d1e1031e4ed9c6ceabed319"
+    }
+  },
+  "spec": {
+    "filters": 32,
+    "kernel_elements": 16,
+    "patches": 192,
+    "representation": "im2col GEMM"
+  },
+  "workload": "conv"
+}

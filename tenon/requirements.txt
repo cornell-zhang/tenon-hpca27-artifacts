@@ -1,0 +1,10 @@
+numpy
+PyYAML
+sympy
+ml_dtypes
+rich
+tabulate
+xmltodict
+pandas
+pyparsing
+graphviz

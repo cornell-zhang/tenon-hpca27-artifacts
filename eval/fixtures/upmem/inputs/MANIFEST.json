@@ -1,0 +1,434 @@
+{
+  "1mm": {
+    "files": {
+      "a.i32.bin": {
+        "bytes": 3072,
+        "dtype": "i32",
+        "elements": 768,
+        "sha256": "924c64340d27ef5a8ba21efeb287db69ab9054255dea78a388b7810127c4656e"
+      },
+      "b.i32.bin": {
+        "bytes": 32768,
+        "dtype": "i32",
+        "elements": 8192,
+        "sha256": "5bea402944f25828952bb52318627d0a3a7fb057187d394532338c40e4aab12a"
+      },
+      "expected.i32.bin": {
+        "bytes": 6144,
+        "dtype": "i32",
+        "elements": 1536,
+        "sha256": "3af53e129dbae7082e33f2d8d130cbb018e1a0fc8112d9f799c1e03df4d6f9f7"
+      }
+    },
+    "spec": {
+      "K": 64,
+      "M": 12,
+      "N": 128,
+      "repeats": 1
+    },
+    "workload": "1mm"
+  },
+  "2mm": {
+    "files": {
+      "a.i32.bin": {
+        "bytes": 3072,
+        "dtype": "i32",
+        "elements": 768,
+        "sha256": "924c64340d27ef5a8ba21efeb287db69ab9054255dea78a388b7810127c4656e"
+      },
+      "b.i32.bin": {
+        "bytes": 32768,
+        "dtype": "i32",
+        "elements": 8192,
+        "sha256": "5bea402944f25828952bb52318627d0a3a7fb057187d394532338c40e4aab12a"
+      },
+      "expected.i32.bin": {
+        "bytes": 6144,
+        "dtype": "i32",
+        "elements": 1536,
+        "sha256": "3af53e129dbae7082e33f2d8d130cbb018e1a0fc8112d9f799c1e03df4d6f9f7"
+      }
+    },
+    "spec": {
+      "K": 64,
+      "M": 12,
+      "N": 128,
+      "repeats": 2
+    },
+    "workload": "2mm"
+  },
+  "3mm": {
+    "files": {
+      "a.i32.bin": {
+        "bytes": 3072,
+        "dtype": "i32",
+        "elements": 768,
+        "sha256": "924c64340d27ef5a8ba21efeb287db69ab9054255dea78a388b7810127c4656e"
+      },
+      "b.i32.bin": {
+        "bytes": 32768,
+        "dtype": "i32",
+        "elements": 8192,
+        "sha256": "5bea402944f25828952bb52318627d0a3a7fb057187d394532338c40e4aab12a"
+      },
+      "expected.i32.bin": {
+        "bytes": 6144,
+        "dtype": "i32",
+        "elements": 1536,
+        "sha256": "3af53e129dbae7082e33f2d8d130cbb018e1a0fc8112d9f799c1e03df4d6f9f7"
+      }
+    },
+    "spec": {
+      "K": 64,
+      "M": 12,
+      "N": 128,
+      "repeats": 3
+    },
+    "workload": "3mm"
+  },
+  "conv": {
+    "files": {
+      "expected.i32.bin": {
+        "bytes": 24576,
+        "dtype": "i32",
+        "elements": 6144,
+        "sha256": "4b3e4bf5c5383084a4e2d325b52e5dad4fdfeb439d3350a760462b8341264aea"
+      },
+      "filters.i32.bin": {
+        "bytes": 2048,
+        "dtype": "i32",
+        "elements": 512,
+        "sha256": "ee48c413756a16870573cfadbb260191a8e95a641dd221306acafd72d0f1de82"
+      },
+      "patches.i32.bin": {
+        "bytes": 12288,
+        "dtype": "i32",
+        "elements": 3072,
+        "sha256": "7ddd1b020bd73a0b898be03277c933920840f1506d1e1031e4ed9c6ceabed319"
+      }
+    },
+    "spec": {
+      "filters": 32,
+      "kernel_elements": 16,
+      "patches": 192,
+      "representation": "im2col GEMM"
+    },
+    "workload": "conv"
+  },
+  "gemv": {
+    "files": {
+      "a.i32.bin": {
+        "bytes": 49152,
+        "dtype": "i32",
+        "elements": 12288,
+        "sha256": "2263e3fd1bb88225c36e914fd6f142b452c11b7e482aef293f9c22c790f8390a"
+      },
+      "expected.i32.bin": {
+        "bytes": 384,
+        "dtype": "i32",
+        "elements": 96,
+        "sha256": "69a579a52c008f08e8f8716d5e949636f01d345dea56b6cc331d77e6f3c7847a"
+      },
+      "x.i32.bin": {
+        "bytes": 512,
+        "dtype": "i32",
+        "elements": 128,
+        "sha256": "d1993f5509660e8220faf91af37d55f503ee07c479f8705f98fc42ade036b38d"
+      }
+    },
+    "spec": {
+      "K": 128,
+      "M": 96,
+      "alpha": 2
+    },
+    "workload": "gemv"
+  },
+  "geva": {
+    "files": {
+      "a.i32.bin": {
+        "bytes": 49152,
+        "dtype": "i32",
+        "elements": 12288,
+        "sha256": "a3da90ef7fea1e3d5ad390c05fa56fdef5231b3111a7103195c2f5833d3697b5"
+      },
+      "b.i32.bin": {
+        "bytes": 49152,
+        "dtype": "i32",
+        "elements": 12288,
+        "sha256": "1f01ef4e547dc8f7380394c4d751d5bf4ef222dc976d9ada54ce94474b566199"
+      },
+      "expected.i32.bin": {
+        "bytes": 49152,
+        "dtype": "i32",
+        "elements": 12288,
+        "sha256": "fe71b19f775575e1c34985c78d1fec00d093da017bbd9668865079d240203dc2"
+      }
+    },
+    "spec": {
+      "N": 12288,
+      "alpha": 2,
+      "beta": -1
+    },
+    "workload": "geva"
+  },
+  "hist": {
+    "files": {
+      "expected.u32.bin": {
+        "bytes": 512,
+        "dtype": "u32",
+        "elements": 128,
+        "sha256": "67facd67261f8ad138d72c1883f9ac2db46595729d02a2b28bf7e85af4b2fe69"
+      },
+      "input.i32.bin": {
+        "bytes": 49152,
+        "dtype": "i32",
+        "elements": 12288,
+        "sha256": "80b5de9cf4224a42f7264c76f810a0edb52f84b1dcf1dbb710a756c20dbe6a85"
+      }
+    },
+    "spec": {
+      "N": 12288,
+      "bins": 128,
+      "depth": 12
+    },
+    "workload": "hist"
+  },
+  "kmeans": {
+    "files": {
+      "expected_centroids.i32.bin": {
+        "bytes": 128,
+        "dtype": "i32",
+        "elements": 32,
+        "sha256": "4e213bdaa3dc767766d60ebee61fff9fa119d520651382ce6d6ec85681675823"
+      },
+      "expected_counts.u32.bin": {
+        "bytes": 16,
+        "dtype": "u32",
+        "elements": 4,
+        "sha256": "15fae2f8aa619581e1d2760ac96704b05dd83d6afcd6b7f0fff93004d645d23a"
+      },
+      "initial_centroids.i32.bin": {
+        "bytes": 128,
+        "dtype": "i32",
+        "elements": 32,
+        "sha256": "44fcf369cf56fb458f61d8a88ccbe908ca8e9186bebbe24e38a8b35cd2d010cd"
+      },
+      "points.i32.bin": {
+        "bytes": 3840,
+        "dtype": "i32",
+        "elements": 960,
+        "sha256": "5c87553e9c788f066528b4ab5fd076040ebb458362136407ed33c8af9d5ee812"
+      }
+    },
+    "spec": {
+      "dim": 8,
+      "iters": 1,
+      "k": 4,
+      "points": 120
+    },
+    "workload": "kmeans"
+  },
+  "linear_reg": {
+    "files": {
+      "expected_gradient.i64.bin": {
+        "bytes": 64,
+        "dtype": "i64",
+        "elements": 8,
+        "sha256": "f23e95c355f3d35b2835a8438ecd22605f3a169cfb5535ebc954d0dcaddb6006"
+      },
+      "samples.i32.bin": {
+        "bytes": 4320,
+        "dtype": "i32",
+        "elements": 1080,
+        "sha256": "510c3dbb066827aba88b3dd4df21fa91a677fef75480288d7fb2e25517eae352"
+      }
+    },
+    "spec": {
+      "features": 8,
+      "iters": 1,
+      "overflow_shift": 8,
+      "samples": 120,
+      "shift": 5
+    },
+    "workload": "linear_reg"
+  },
+  "logistic_reg": {
+    "files": {
+      "expected_twice_gradient_at_zero.i64.bin": {
+        "bytes": 64,
+        "dtype": "i64",
+        "elements": 8,
+        "sha256": "1c506fb1531581c4b9ca87b336dbc8655660d8f1c126e18bd72cd0d1b3f304fb"
+      },
+      "samples.i32.bin": {
+        "bytes": 4320,
+        "dtype": "i32",
+        "elements": 1080,
+        "sha256": "1d340c85fda28a0d973a96654fcbf3a5407b44e435961a146f15ef95d8046b0f"
+      }
+    },
+    "spec": {
+      "features": 8,
+      "iters": 1,
+      "reference": "2*gradient at zero weights",
+      "samples": 120
+    },
+    "workload": "logistic_reg"
+  },
+  "mmtv": {
+    "files": {
+      "a.i32.bin": {
+        "bytes": 24576,
+        "dtype": "i32",
+        "elements": 6144,
+        "sha256": "2e16f1d967e9f05e00f5968346d51edbd3b992e123b048208101c13dc8f5ae77"
+      },
+      "b.i32.bin": {
+        "bytes": 1536,
+        "dtype": "i32",
+        "elements": 384,
+        "sha256": "50f73abaea041fdabc4cbe6e1b6ddadf6e3df1531cd7caf5ef46cdc5c04d9880"
+      },
+      "expected.i32.bin": {
+        "bytes": 768,
+        "dtype": "i32",
+        "elements": 192,
+        "sha256": "975ce9566d7a15f8abba7e8b5e24e8616eb19d81605742d5298bcddcc1e5f422"
+      }
+    },
+    "spec": {
+      "K": 32,
+      "M": 12,
+      "N": 16
+    },
+    "workload": "mmtv"
+  },
+  "mtv": {
+    "files": {
+      "a.i32.bin": {
+        "bytes": 49152,
+        "dtype": "i32",
+        "elements": 12288,
+        "sha256": "2263e3fd1bb88225c36e914fd6f142b452c11b7e482aef293f9c22c790f8390a"
+      },
+      "expected.i32.bin": {
+        "bytes": 384,
+        "dtype": "i32",
+        "elements": 96,
+        "sha256": "22eb077209f3fbe0041e63bdd2246561db3919885c9706c775ed9f6106e21641"
+      },
+      "x.i32.bin": {
+        "bytes": 512,
+        "dtype": "i32",
+        "elements": 128,
+        "sha256": "d1993f5509660e8220faf91af37d55f503ee07c479f8705f98fc42ade036b38d"
+      }
+    },
+    "spec": {
+      "K": 128,
+      "M": 96
+    },
+    "workload": "mtv"
+  },
+  "red": {
+    "files": {
+      "a.i32.bin": {
+        "bytes": 49152,
+        "dtype": "i32",
+        "elements": 12288,
+        "sha256": "a3da90ef7fea1e3d5ad390c05fa56fdef5231b3111a7103195c2f5833d3697b5"
+      },
+      "expected.i64.bin": {
+        "bytes": 8,
+        "dtype": "i64",
+        "elements": 1,
+        "sha256": "aab2a5c643ba12d7f5a5882403e4b4f94fbd6aa6dc0b0de3742aaf43025e6633"
+      }
+    },
+    "spec": {
+      "N": 12288
+    },
+    "workload": "red"
+  },
+  "sel": {
+    "files": {
+      "expected.i32.bin": {
+        "bytes": 24896,
+        "dtype": "i32",
+        "elements": 6224,
+        "sha256": "54595ee8b91848c49bf4f3260416200da4b24ff0d5db7bd339b03db4c703ada2"
+      },
+      "expected_count.u32.bin": {
+        "bytes": 4,
+        "dtype": "u32",
+        "elements": 1,
+        "sha256": "692585eccf6a9630b26025b663526f740a5a1b1dc3d22a8fad0048856b4a2399"
+      },
+      "input.i32.bin": {
+        "bytes": 49152,
+        "dtype": "i32",
+        "elements": 12288,
+        "sha256": "292fca04173f59f796e3cd5540054786de03b2282fe2c5cb8f3f05cd2e2d0262"
+      }
+    },
+    "spec": {
+      "N": 12288,
+      "predicate": "odd"
+    },
+    "workload": "sel"
+  },
+  "ttv": {
+    "files": {
+      "a.i32.bin": {
+        "bytes": 24576,
+        "dtype": "i32",
+        "elements": 6144,
+        "sha256": "2e16f1d967e9f05e00f5968346d51edbd3b992e123b048208101c13dc8f5ae77"
+      },
+      "expected.i32.bin": {
+        "bytes": 768,
+        "dtype": "i32",
+        "elements": 192,
+        "sha256": "683ffda08d958d0488c8375e927fa9da98781cd2adab8ed8f7b4960f4b9e1924"
+      },
+      "x.i32.bin": {
+        "bytes": 128,
+        "dtype": "i32",
+        "elements": 32,
+        "sha256": "efef37bb0618346f17bcda90178c262e8a96f604a9e2ef3c4eae2d7ae783e5ce"
+      }
+    },
+    "spec": {
+      "K": 32,
+      "M": 12,
+      "N": 16
+    },
+    "workload": "ttv"
+  },
+  "va": {
+    "files": {
+      "a.i32.bin": {
+        "bytes": 49152,
+        "dtype": "i32",
+        "elements": 12288,
+        "sha256": "a3da90ef7fea1e3d5ad390c05fa56fdef5231b3111a7103195c2f5833d3697b5"
+      },
+      "b.i32.bin": {
+        "bytes": 49152,
+        "dtype": "i32",
+        "elements": 12288,
+        "sha256": "1f01ef4e547dc8f7380394c4d751d5bf4ef222dc976d9ada54ce94474b566199"
+      },
+      "expected.i32.bin": {
+        "bytes": 49152,
+        "dtype": "i32",
+        "elements": 12288,
+        "sha256": "2361205f18041ba13b8f6e6292e7bd23a6f409922314c586abe220daee2c7658"
+      }
+    },
+    "spec": {
+      "N": 12288
+    },
+    "workload": "va"
+  }
+}

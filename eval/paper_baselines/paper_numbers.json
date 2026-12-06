@@ -1,0 +1,127 @@
+{
+  "paper": {
+    "title": "Tenon: A Unified Programming Framework for Retargetable PIM Compilation",
+    "venue": "HPCA 2027",
+    "compiler_revision": "0c7d8974ce9110413959101bb9c8040a06cc5d7e"
+  },
+  "samsung": {
+    "source": "tables/eval-samsung.tex",
+    "gemv": [
+      {"case_id": "gemv_m4096_k256", "shape": "M=4096, K=256, B=1", "M": 4096, "K": 256, "baseline_cycles": 4435, "paper_tenon_cycles": 4435},
+      {"case_id": "gemv_m4096_k512", "shape": "M=4096, K=512, B=1", "M": 4096, "K": 512, "baseline_cycles": 8041, "paper_tenon_cycles": 8041},
+      {"case_id": "gemv_m8192_k256", "shape": "M=8192, K=256, B=1", "M": 8192, "K": 256, "baseline_cycles": 8247, "paper_tenon_cycles": 8247}
+    ],
+    "layout_swizzle": {
+      "source": "tables/eval-layout-mechanisms.tex",
+      "identity_cycles": 148,
+      "synthesized_xor_cycles": 116,
+      "paper_speedup": 1.28
+    }
+  },
+  "aim": {
+    "source": "tables/eval-skhynix.tex",
+    "rows": [
+      {"case_id": "norm_residual_l128", "label": "RMSNorm + Residual, L=128", "cent_cycles": 11808, "paper_tenon_cycles": 11750},
+      {"case_id": "qkvo_rope_l128", "label": "QKVO + RoPE, L=128", "cent_cycles": 130597, "paper_tenon_cycles": 129605},
+      {"case_id": "attention_l128", "label": "Attention QK + SV, L=128", "cent_cycles": 14272, "paper_tenon_cycles": 11010},
+      {"case_id": "attention_l512", "label": "Attention QK + SV, L=512", "cent_cycles": 26848, "paper_tenon_cycles": 18126},
+      {"case_id": "attention_l4096", "label": "Attention QK + SV, L=4096", "cent_cycles": 159392, "paper_tenon_cycles": 95090},
+      {"case_id": "softmax_pim_l128", "label": "Softmax PIM Portion, L=128", "cent_cycles": 6307, "paper_tenon_cycles": 6307},
+      {"case_id": "softmax_pim_l512", "label": "Softmax PIM Portion, L=512", "cent_cycles": 24835, "paper_tenon_cycles": 24835},
+      {"case_id": "softmax_pim_l4096", "label": "Softmax PIM Portion, L=4096", "cent_cycles": 198416, "paper_tenon_cycles": 198416},
+      {"case_id": "ffn_fc_l128", "label": "FFN Projections, L=128", "cent_cycles": 250433, "paper_tenon_cycles": 250433},
+      {"case_id": "ffn_activation_l128", "label": "FFN SiLU + Gating, L=128", "cent_cycles": 11775, "paper_tenon_cycles": 11775},
+      {"case_id": "ffn_complete_l128", "label": "Complete Mapped FFN, L=128", "cent_cycles": 262269, "paper_tenon_cycles": 262269},
+      {"case_id": "full_block_l128", "label": "Mapped PIM Block, L=128", "cent_cycles": 425471, "paper_tenon_cycles": 421159},
+      {"case_id": "full_block_l512", "label": "Mapped PIM Block, L=512", "cent_cycles": 456575, "paper_tenon_cycles": 446803},
+      {"case_id": "full_block_l4096", "label": "Mapped PIM Block, L=4096", "cent_cycles": 762668, "paper_tenon_cycles": 697316}
+    ],
+    "paper_geomean_speedup": 1.10
+  },
+  "upmem": {
+    "source": "figures/eval_upmem, tables/eval-upmem.tex",
+    "clock_mhz": 350.0,
+    "rows": [
+      {"case_id": "va", "label": "VA", "shape": "N=12288", "atim_ms": 0.374760, "simplepim_ms": 0.591800, "cinm_ms": 0.671629, "paper_tenon_ms": 0.327240, "paper_tenon_cycles": 114534},
+      {"case_id": "red", "label": "RED", "shape": "N=12288", "atim_ms": 0.264894, "simplepim_ms": 0.692371, "cinm_ms": null, "paper_tenon_ms": 0.237477, "paper_tenon_cycles": 83117},
+      {"case_id": "mtv", "label": "MTV/MV", "shape": "M=96, K=128", "atim_ms": 1.046889, "simplepim_ms": 7.405020, "cinm_ms": 1.453511, "paper_tenon_ms": 1.026100, "paper_tenon_cycles": 359135},
+      {"case_id": "gemv", "label": "Scaled GEMV", "shape": "M=96, K=128, a=2", "atim_ms": 1.073294, "simplepim_ms": 7.409331, "cinm_ms": 1.474703, "paper_tenon_ms": 1.025789, "paper_tenon_cycles": 359026},
+      {"case_id": "geva", "label": "GEVA", "shape": "N=12288, a=2, b=-1", "atim_ms": 2.702000, "simplepim_ms": 0.640620, "cinm_ms": null, "paper_tenon_ms": 0.361854, "paper_tenon_cycles": 126649},
+      {"case_id": "ttv", "label": "TTV", "shape": "M=12, N=16, K=32", "atim_ms": 0.615334, "simplepim_ms": 3.747446, "cinm_ms": 1.033309, "paper_tenon_ms": 0.612460, "paper_tenon_cycles": 214361},
+      {"case_id": "mmtv", "label": "MMTV", "shape": "M=12, N=16, K=32", "atim_ms": 0.616743, "simplepim_ms": 3.723614, "cinm_ms": null, "paper_tenon_ms": 0.603917, "paper_tenon_cycles": 211371},
+      {"case_id": "hist", "label": "Histogram", "shape": "N=12288, 128 bins", "atim_ms": 49.210066, "simplepim_ms": 0.889769, "cinm_ms": null, "paper_tenon_ms": 0.525091, "paper_tenon_cycles": 183782},
+      {"case_id": "sel", "label": "Selection", "shape": "N=12288", "atim_ms": 0.288200, "simplepim_ms": 0.442946, "cinm_ms": null, "paper_tenon_ms": 0.255060, "paper_tenon_cycles": 89271},
+      {"case_id": "kmeans", "label": "K-means", "shape": "P=120, D=8, K=4", "atim_ms": 2.306226, "simplepim_ms": 2.634889, "cinm_ms": null, "paper_tenon_ms": 0.631989, "paper_tenon_cycles": 221196},
+      {"case_id": "linear_reg", "label": "Linear reg.", "shape": "S=120, F=8", "atim_ms": 0.632006, "simplepim_ms": 0.793420, "cinm_ms": null, "paper_tenon_ms": 0.607766, "paper_tenon_cycles": 212718},
+      {"case_id": "logistic_reg", "label": "Logistic reg.", "shape": "S=120, F=8", "atim_ms": 0.618274, "simplepim_ms": 0.782551, "cinm_ms": null, "paper_tenon_ms": 0.595549, "paper_tenon_cycles": 208442},
+      {"case_id": "1mm", "label": "1mm", "shape": "M=12, K=64, N=128", "atim_ms": 9.039211, "simplepim_ms": 58.487469, "cinm_ms": 13.804354, "paper_tenon_ms": 8.958857, "paper_tenon_cycles": 3135600},
+      {"case_id": "2mm", "label": "2mm", "shape": "M=12, K=64, N=128", "atim_ms": 18.078394, "simplepim_ms": 116.974909, "cinm_ms": 27.608680, "paper_tenon_ms": 17.917686, "paper_tenon_cycles": 6271190},
+      {"case_id": "3mm", "label": "3mm", "shape": "M=12, K=64, N=128", "atim_ms": 27.117577, "simplepim_ms": 175.462349, "cinm_ms": 41.413006, "paper_tenon_ms": 26.876514, "paper_tenon_cycles": 9406780},
+      {"case_id": "conv", "label": "Conv im2col", "shape": "P=192, K=16, F=32", "atim_ms": 8.531000, "simplepim_ms": 59.549983, "cinm_ms": 18.444646, "paper_tenon_ms": 8.447977, "paper_tenon_cycles": 2956792}
+    ],
+    "paper_geomean_speedup": 1.204
+  },
+  "attacc": {
+    "kernels": {
+      "source": "figures/eval_attacc_kernels, tables/eval-attacc-kernels.tex",
+      "rows": [
+        {"row": "qkv_b1", "label": "QKV (B=1)", "fixed_ms": 0.02807, "dcc_ms": 0.00881, "paper_tenon_ms": 0.00881, "dcc_speedup": 3.19, "paper_tenon_speedup": 3.19},
+        {"row": "qkv_b4", "label": "QKV (B=4)", "fixed_ms": 0.17239, "dcc_ms": 0.03483, "paper_tenon_ms": 0.03364, "dcc_speedup": 4.95, "paper_tenon_speedup": 5.12},
+        {"row": "proj_b1", "label": "Proj (B=1)", "fixed_ms": 0.00265, "dcc_ms": 0.00265, "paper_tenon_ms": 0.00265, "dcc_speedup": 1.00, "paper_tenon_speedup": 1.00},
+        {"row": "proj_b4", "label": "Proj (B=4)", "fixed_ms": 0.01030, "dcc_ms": 0.01030, "paper_tenon_ms": 0.01024, "dcc_speedup": 1.00, "paper_tenon_speedup": 1.01},
+        {"row": "score_b1", "label": "Score (B=1)", "fixed_ms": 0.00193, "dcc_ms": 0.00192, "paper_tenon_ms": 0.00190, "dcc_speedup": 1.01, "paper_tenon_speedup": 1.03},
+        {"row": "score_b4", "label": "Score (B=4)", "fixed_ms": 0.00736, "dcc_ms": 0.00681, "paper_tenon_ms": 0.00677, "dcc_speedup": 1.12, "paper_tenon_speedup": 1.13}
+      ]
+    },
+    "e2e": {
+      "source": "figures/eval_attacc_e2e, tables/eval-attacc-e2e-detail.tex",
+      "configs": [
+        {"label": "128/2048 B=1", "lin": 128, "lout": 2048, "batch": 1, "base_dcc": 1.47, "base_tenon": 1.47, "full_dcc": 6.50, "full_tenon": 6.50},
+        {"label": "2048/128 B=1", "lin": 2048, "lout": 128, "batch": 1, "base_dcc": 1.56, "base_tenon": 1.56, "full_dcc": 6.95, "full_tenon": 6.95},
+        {"label": "2048/2048 B=1", "lin": 2048, "lout": 2048, "batch": 1, "base_dcc": 1.66, "base_tenon": 1.66, "full_dcc": 7.40, "full_tenon": 7.40},
+        {"label": "128/2048 B=4", "lin": 128, "lout": 2048, "batch": 4, "base_dcc": 1.34, "base_tenon": 1.34, "full_dcc": 3.05, "full_tenon": 3.09},
+        {"label": "2048/128 B=4", "lin": 2048, "lout": 128, "batch": 4, "base_dcc": 1.49, "base_tenon": 1.50, "full_dcc": 3.44, "full_tenon": 3.48},
+        {"label": "2048/2048 B=4", "lin": 2048, "lout": 2048, "batch": 4, "base_dcc": 1.64, "base_tenon": 1.65, "full_dcc": 3.82, "full_tenon": 3.87}
+      ]
+    },
+    "compile": {
+      "source": "tables/eval-attacc-compile.tex",
+      "instances": 500,
+      "total_candidates": 668575,
+      "paper_tenon_loc": 70,
+      "paper_dcc_loc": 205,
+      "paper_tenon_compile_s": 24,
+      "paper_dcc_compile_s": 53
+    }
+  },
+  "apu_v1": {
+    "source": "tables/eval-apuv1.tex",
+    "rows": [
+      {"case_id": "matrix_multiply", "label": "MatMul 256x1024x1024", "expert_cycles": 8784431, "paper_tenon_cycles": 8764900, "paper_speedup": 1.002, "gvml_loc": 333, "tenon_loc": 33},
+      {"case_id": "kmeans", "label": "K-Means P32768,D24,K10", "expert_cycles": 641471, "paper_tenon_cycles": 624677, "paper_speedup": 1.027, "gvml_loc": 263, "tenon_loc": 46},
+      {"case_id": "histogram", "label": "Histogram N32768,B256", "expert_cycles": 167384, "paper_tenon_cycles": 166783, "paper_speedup": 1.004, "gvml_loc": 141, "tenon_loc": 33},
+      {"case_id": "linear_regression", "label": "Linear Regression 8xN4096", "expert_cycles": 95785, "paper_tenon_cycles": 94618.5, "paper_speedup": 1.012, "gvml_loc": 175, "tenon_loc": 38},
+      {"case_id": "word_count", "label": "Word Count Q128,N32768", "expert_cycles": 175397.5, "paper_tenon_cycles": 171988, "paper_speedup": 1.020, "gvml_loc": 201, "tenon_loc": 37}
+    ],
+    "paper_geomean_speedup": 1.013
+  },
+  "apu_g2": {
+    "source": "tables/eval-apuv2.tex",
+    "rows": [
+      {"case_id": "gemm", "label": "GEMM, INT4, 64x128x31", "gtml_cycles": 1903.850, "paper_tenon_cycles": 1733.225, "paper_speedup": 1.099, "gtml_loc": 346, "tenon_loc": 33},
+      {"case_id": "batched_gemm", "label": "Batched GEMM, INT4, 4x32x128x16", "gtml_cycles": 1906.400, "paper_tenon_cycles": 1739.150, "paper_speedup": 1.097, "gtml_loc": 351, "tenon_loc": 33},
+      {"case_id": "gesummv", "label": "GESUMMV, INT2, M1024,K128", "gtml_cycles": 3090.975, "paper_tenon_cycles": 1860.075, "paper_speedup": 1.665, "gtml_loc": 383, "tenon_loc": 42},
+      {"case_id": "bicg", "label": "BiCG, INT3, N256", "gtml_cycles": 2726.500, "paper_tenon_cycles": 2548.825, "paper_speedup": 1.070, "gtml_loc": 365, "tenon_loc": 38},
+      {"case_id": "mvt", "label": "MVT, INT3, N256", "gtml_cycles": 3089.650, "paper_tenon_cycles": 2766.625, "paper_speedup": 1.116, "gtml_loc": 397, "tenon_loc": 46}
+    ],
+    "paper_geomean_speedup": 1.191
+  },
+  "virtual_aim_study": {
+    "source": "sections/5-evaluation.tex (§5.7)",
+    "configs": [
+      {"row_elements": 1024, "gb_kib": 2, "paper_pred_speedup": 1.000, "paper_sim_speedup": 1.000},
+      {"row_elements": 2048, "gb_kib": 4, "paper_pred_speedup": 1.300, "paper_sim_speedup": 1.270},
+      {"row_elements": 4096, "gb_kib": 8, "paper_pred_speedup": 1.547, "paper_sim_speedup": 1.482}
+    ]
+  }
+}

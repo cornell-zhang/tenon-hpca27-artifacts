@@ -1,0 +1,29 @@
+{
+  "files": {
+    "a.i32.bin": {
+      "bytes": 3072,
+      "dtype": "i32",
+      "elements": 768,
+      "sha256": "924c64340d27ef5a8ba21efeb287db69ab9054255dea78a388b7810127c4656e"
+    },
+    "b.i32.bin": {
+      "bytes": 32768,
+      "dtype": "i32",
+      "elements": 8192,
+      "sha256": "5bea402944f25828952bb52318627d0a3a7fb057187d394532338c40e4aab12a"
+    },
+    "expected.i32.bin": {
+      "bytes": 6144,
+      "dtype": "i32",
+      "elements": 1536,
+      "sha256": "3af53e129dbae7082e33f2d8d130cbb018e1a0fc8112d9f799c1e03df4d6f9f7"
+    }
+  },
+  "spec": {
+    "K": 64,
+    "M": 12,
+    "N": 128,
+    "repeats": 1
+  },
+  "workload": "1mm"
+}

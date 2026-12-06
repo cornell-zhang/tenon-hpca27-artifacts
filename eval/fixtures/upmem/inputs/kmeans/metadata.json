@@ -1,0 +1,35 @@
+{
+  "files": {
+    "expected_centroids.i32.bin": {
+      "bytes": 128,
+      "dtype": "i32",
+      "elements": 32,
+      "sha256": "4e213bdaa3dc767766d60ebee61fff9fa119d520651382ce6d6ec85681675823"
+    },
+    "expected_counts.u32.bin": {
+      "bytes": 16,
+      "dtype": "u32",
+      "elements": 4,
+      "sha256": "15fae2f8aa619581e1d2760ac96704b05dd83d6afcd6b7f0fff93004d645d23a"
+    },
+    "initial_centroids.i32.bin": {
+      "bytes": 128,
+      "dtype": "i32",
+      "elements": 32,
+      "sha256": "44fcf369cf56fb458f61d8a88ccbe908ca8e9186bebbe24e38a8b35cd2d010cd"
+    },
+    "points.i32.bin": {
+      "bytes": 3840,
+      "dtype": "i32",
+      "elements": 960,
+      "sha256": "5c87553e9c788f066528b4ab5fd076040ebb458362136407ed33c8af9d5ee812"
+    }
+  },
+  "spec": {
+    "dim": 8,
+    "iters": 1,
+    "k": 4,
+    "points": 120
+  },
+  "workload": "kmeans"
+}

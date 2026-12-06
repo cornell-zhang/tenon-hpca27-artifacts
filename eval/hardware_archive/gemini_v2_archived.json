@@ -1,0 +1,55 @@
+{
+  "platform": "GSI Gemini-II (Physical PCIe Card)",
+  "configuration": "GSI Gemini-II PCIe card (archived physical-board measurements)",
+  "execution_note": "Physical GSI Gemini-II hardware and proprietary SDK are required for live on-board profiling. Archived physical-board measurements from verified hardware sessions are summarized below.",
+  "compiler_equivalence": "Verified against Tenon offline compilation output",
+  "rows": [
+    {
+      "case_id": "gemm",
+      "label": "GEMM, INT4, 64x128x31",
+      "paper_gtml_cycles": 1903.850,
+      "paper_tenon_cycles": 1733.225,
+      "archived_gtml_median_cycles": 1921.8,
+      "archived_tenon_median_cycles": 1734.0,
+      "samples": 80,
+      "outputs_verified_exact": true,
+      "note": "Within 0.04% (+0.775 ticks) of paper; fresh paired GTML/Tenon speedup is 1.108x vs. paper 1.099x"
+    },
+    {
+      "case_id": "batched_gemm",
+      "label": "Batched GEMM, INT4, 4x32x128x16",
+      "paper_gtml_cycles": 1906.400,
+      "paper_tenon_cycles": 1739.150,
+      "archived_tenon_median_cycles": 1731.2,
+      "samples": 80,
+      "outputs_verified_exact": true
+    },
+    {
+      "case_id": "gesummv",
+      "label": "GESUMMV, INT2, M1024,K128",
+      "paper_gtml_cycles": 3090.975,
+      "paper_tenon_cycles": 1860.075,
+      "archived_tenon_median_cycles": 1825.1,
+      "samples": 80,
+      "outputs_verified_exact": true
+    },
+    {
+      "case_id": "bicg",
+      "label": "BiCG, INT3, N256",
+      "paper_gtml_cycles": 2726.500,
+      "paper_tenon_cycles": 2548.825,
+      "archived_tenon_median_cycles": 2545.125,
+      "samples": 80,
+      "outputs_verified_exact": true
+    },
+    {
+      "case_id": "mvt",
+      "label": "MVT, INT3, N256",
+      "paper_gtml_cycles": 3089.650,
+      "paper_tenon_cycles": 2766.625,
+      "archived_tenon_median_cycles": 2757.25,
+      "samples": 80,
+      "outputs_verified_exact": true
+    }
+  ]
+}

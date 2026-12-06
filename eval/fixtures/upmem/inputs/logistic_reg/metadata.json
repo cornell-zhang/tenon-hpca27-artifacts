@@ -1,0 +1,23 @@
+{
+  "files": {
+    "expected_twice_gradient_at_zero.i64.bin": {
+      "bytes": 64,
+      "dtype": "i64",
+      "elements": 8,
+      "sha256": "1c506fb1531581c4b9ca87b336dbc8655660d8f1c126e18bd72cd0d1b3f304fb"
+    },
+    "samples.i32.bin": {
+      "bytes": 4320,
+      "dtype": "i32",
+      "elements": 1080,
+      "sha256": "1d340c85fda28a0d973a96654fcbf3a5407b44e435961a146f15ef95d8046b0f"
+    }
+  },
+  "spec": {
+    "features": 8,
+    "iters": 1,
+    "reference": "2*gradient at zero weights",
+    "samples": 120
+  },
+  "workload": "logistic_reg"
+}

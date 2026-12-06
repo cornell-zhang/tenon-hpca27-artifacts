@@ -1,0 +1,22 @@
+{
+  "files": {
+    "expected.u32.bin": {
+      "bytes": 512,
+      "dtype": "u32",
+      "elements": 128,
+      "sha256": "67facd67261f8ad138d72c1883f9ac2db46595729d02a2b28bf7e85af4b2fe69"
+    },
+    "input.i32.bin": {
+      "bytes": 49152,
+      "dtype": "i32",
+      "elements": 12288,
+      "sha256": "80b5de9cf4224a42f7264c76f810a0edb52f84b1dcf1dbb710a756c20dbe6a85"
+    }
+  },
+  "spec": {
+    "N": 12288,
+    "bins": 128,
+    "depth": 12
+  },
+  "workload": "hist"
+}
