@@ -1,5 +1,7 @@
 # Tenon — HPCA 2027 Artifact Evaluation
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24887455.svg)](https://doi.org/10.5281/zenodo.24887455)
+
 Artifact repository for the HPCA 2027 paper:
 
 > **Tenon: A Unified Programming Framework for Retargetable PIM Compilation**
